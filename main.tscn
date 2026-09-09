@@ -1,0 +1,262 @@
+[gd_scene format=3 uid="uid://ug5y5yhwmki2"]
+
+[ext_resource type="PackedScene" uid="uid://w6gji00soqi1" path="res://Entities/Player/player.tscn" id="1_ig7tw"]
+[ext_resource type="Script" uid="uid://t2feu6i4krvt" path="res://Entities/Player/main_cam.gd" id="2_82xsv"]
+[ext_resource type="Script" uid="uid://dtcpl6ksb3p87" path="res://Cameras/ui_panel_3d.gd" id="6_4c57u"]
+[ext_resource type="Shader" uid="uid://crq365utaudax" path="res://Assets/Shaders/film_grain.gdshader" id="6_7mycd"]
+[ext_resource type="Script" uid="uid://dxqyxvrqhcmc8" path="res://Cameras/camera_hub.gd" id="6_272bh"]
+[ext_resource type="PackedScene" uid="uid://cfs3n7unsfihp" path="res://Assets/Models/monitable.glb" id="7_cegan"]
+[ext_resource type="PackedScene" uid="uid://dvmmgul5ethyb" path="res://Cameras/camera_node.tscn" id="7_kek77"]
+[ext_resource type="PackedScene" uid="uid://bx4mj58pojw8" path="res://Cameras/player_camera_node.tscn" id="8_kek77"]
+[ext_resource type="Script" uid="uid://d10kjnyw8qrtx" path="res://Cameras/computer_ui.gd" id="9_4c57u"]
+[ext_resource type="Theme" uid="uid://dmqea5xa8uaqf" path="res://Assets/Themes/MS95Type.tres" id="12_074og"]
+[ext_resource type="PackedScene" uid="uid://drjwk67hb7dq4" path="res://Entities/Untextured/Untextured.tscn" id="12_dg77c"]
+[ext_resource type="PackedScene" uid="uid://dv3pcs1hiu8mo" path="res://Environment/Maps/test_map.tscn" id="16_2cqfq"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_dg77c"]
+sky_top_color = Color(0, 0, 0, 1)
+sky_horizon_color = Color(0.3002876, 0.30765504, 0.32309306, 1)
+ground_bottom_color = Color(0.25593114, 0.28540093, 0.34715298, 1)
+ground_horizon_color = Color(0.3002876, 0.30765504, 0.32309306, 1)
+
+[sub_resource type="Sky" id="Sky_ycdy4"]
+sky_material = SubResource("ProceduralSkyMaterial_dg77c")
+
+[sub_resource type="Environment" id="Environment_w48qg"]
+background_mode = 2
+background_energy_multiplier = 0.18
+sky = SubResource("Sky_ycdy4")
+glow_enabled = true
+fog_enabled = true
+fog_light_color = Color(0.09256335, 0.104614966, 0.12470459, 1)
+fog_light_energy = 1.66
+adjustment_enabled = true
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_272bh"]
+shader = ExtResource("6_7mycd")
+shader_parameter/grain_amount = 0.0830000039425
+shader_parameter/grain_size = 1.76200008043512
+shader_parameter/animate = true
+shader_parameter/enable_night_vision = false
+shader_parameter/night_vision_color = Color(0.1, 0.3, 0.1, 1)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_3pnt3"]
+size = Vector2(0.721, 0.605)
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_281yd"]
+viewport_path = NodePath("Monitor/UIPanel3D/CameraHub")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ijvve"]
+resource_local_to_scene = true
+transparency = 1
+shading_mode = 0
+albedo_texture = SubResource("ViewportTexture_281yd")
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_g1qgy"]
+size = Vector3(0.75, 0.05, 0.65)
+
+[node name="Main" type="Node3D" unique_id=1857029846]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1652467386]
+environment = SubResource("Environment_w48qg")
+
+[node name="Player" parent="." unique_id=2088399390 node_paths=PackedStringArray("camera_hub") instance=ExtResource("1_ig7tw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 1)
+camera_hub = NodePath("../Monitor/UIPanel3D/CameraHub")
+
+[node name="MainCam" type="Camera3D" parent="." unique_id=1137494044]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -19.5, 0.84233093)
+current = true
+script = ExtResource("2_82xsv")
+
+[node name="Monitor" parent="." unique_id=667305153 instance=ExtResource("7_cegan")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -20, 0)
+
+[node name="UIPanel3D" type="Node3D" parent="Monitor" unique_id=931738385 node_paths=PackedStringArray("viewport", "quad", "area")]
+process_mode = 3
+script = ExtResource("6_4c57u")
+viewport = NodePath("CameraHub")
+quad = NodePath("Quad")
+area = NodePath("Quad/Area3D")
+
+[node name="CameraHub" type="SubViewport" parent="Monitor/UIPanel3D" unique_id=1589739916]
+scaling_3d_scale = 0.5
+size = Vector2i(640, 480)
+render_target_update_mode = 4
+script = ExtResource("6_272bh")
+
+[node name="CameraNode" parent="Monitor/UIPanel3D/CameraHub" unique_id=1074638324 instance=ExtResource("7_kek77")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.56142, 7.003544)
+cull_mask = 1048571
+cam_name = "Hallway"
+
+[node name="CameraNode2" parent="Monitor/UIPanel3D/CameraHub" unique_id=151625224 instance=ExtResource("7_kek77")]
+transform = Transform3D(-0.25881895, 0, 0.9659259, 0, 1, 0, -0.9659259, 0, -0.25881895, -3, 2.56142, -1.9964561)
+cull_mask = 1048571
+cam_name = "Room 1"
+
+[node name="CameraNode3" parent="Monitor/UIPanel3D/CameraHub" unique_id=460184948 instance=ExtResource("7_kek77")]
+transform = Transform3D(-0.25881922, 0, -0.9659258, 0, 1, 0, 0.9659258, 0, -0.25881922, -12, 2.56142, -11.996456)
+cull_mask = 1048571
+cam_name = "Room 2"
+
+[node name="PlayerCameraNode" parent="Monitor/UIPanel3D/CameraHub" unique_id=287296228 node_paths=PackedStringArray("parent") instance=ExtResource("8_kek77")]
+parent = NodePath("../../../../Player")
+cam_name = "H.M.D"
+
+[node name="UI" type="Control" parent="Monitor/UIPanel3D/CameraHub" unique_id=319621708 node_paths=PackedStringArray("camera_hub", "fps_container", "button_container")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("12_074og")
+script = ExtResource("9_4c57u")
+camera_hub = NodePath("..")
+fps_container = NodePath("CameraMenu/PanelContainer/VBoxContainer/VBoxContainer2")
+button_container = NodePath("CameraMenu/PanelContainer/VBoxContainer/VBoxContainer")
+
+[node name="ColorRect" type="ColorRect" parent="Monitor/UIPanel3D/CameraHub/UI" unique_id=278405736]
+material = SubResource("ShaderMaterial_272bh")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="CameraUI" type="Control" parent="Monitor/UIPanel3D/CameraHub/UI" unique_id=1003962920]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Monitor/UIPanel3D/CameraHub/UI/CameraUI" unique_id=1038663894]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Spacer" type="Control" parent="Monitor/UIPanel3D/CameraHub/UI/CameraUI/VBoxContainer" unique_id=1515942168]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+
+[node name="FPSBatteryBar" type="ProgressBar" parent="Monitor/UIPanel3D/CameraHub/UI/CameraUI/VBoxContainer" unique_id=1806111885]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(350, 25)
+custom_maximum_size = Vector2(350, 25)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+value = 100.0
+show_percentage = false
+
+[node name="CameraMenu" type="HBoxContainer" parent="Monitor/UIPanel3D/CameraHub/UI" unique_id=1054568037]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="Monitor/UIPanel3D/CameraHub/UI/CameraMenu" unique_id=135497838]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Monitor/UIPanel3D/CameraHub/UI/CameraMenu/PanelContainer" unique_id=370799517]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="Control" type="Control" parent="Monitor/UIPanel3D/CameraHub/UI/CameraMenu/PanelContainer/VBoxContainer" unique_id=693983242]
+custom_minimum_size = Vector2(0, 10)
+layout_mode = 2
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="Monitor/UIPanel3D/CameraHub/UI/CameraMenu/PanelContainer/VBoxContainer" unique_id=797199731]
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="MiniFPSBar" type="ProgressBar" parent="Monitor/UIPanel3D/CameraHub/UI/CameraMenu/PanelContainer/VBoxContainer/VBoxContainer2" unique_id=1986195593]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(175, 5)
+layout_mode = 2
+value = 100.0
+show_percentage = false
+
+[node name="Control2" type="Control" parent="Monitor/UIPanel3D/CameraHub/UI/CameraMenu/PanelContainer/VBoxContainer" unique_id=1580166798]
+custom_minimum_size = Vector2(0, 10)
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Monitor/UIPanel3D/CameraHub/UI/CameraMenu/PanelContainer/VBoxContainer" unique_id=1942914671]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Monitor/UIPanel3D/CameraHub/UI/CameraMenu" unique_id=192079613]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="Monitor/UIPanel3D/CameraHub/UI/CameraMenu" unique_id=1007058698]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Control" type="Control" parent="Monitor/UIPanel3D/CameraHub/UI/CameraMenu/HBoxContainer2" unique_id=146444639]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Monitor/UIPanel3D/CameraHub/UI/CameraMenu/HBoxContainer2" unique_id=1516381414]
+layout_mode = 2
+
+[node name="Spacer" type="Control" parent="Monitor/UIPanel3D/CameraHub/UI/CameraMenu/HBoxContainer2/VBoxContainer" unique_id=1811132282]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="QuitButton" type="Button" parent="Monitor/UIPanel3D/CameraHub/UI/CameraMenu/HBoxContainer2/VBoxContainer" unique_id=191728911]
+custom_minimum_size = Vector2(150, 50)
+layout_mode = 2
+size_flags_vertical = 4
+text = "Quit"
+
+[node name="Spacer2" type="Control" parent="Monitor/UIPanel3D/CameraHub/UI/CameraMenu/HBoxContainer2/VBoxContainer" unique_id=2104135284]
+custom_minimum_size = Vector2(50, 25)
+layout_mode = 2
+
+[node name="Control2" type="Control" parent="Monitor/UIPanel3D/CameraHub/UI/CameraMenu/HBoxContainer2" unique_id=1162568445]
+custom_minimum_size = Vector2(25, 0)
+layout_mode = 2
+
+[node name="Quad" type="MeshInstance3D" parent="Monitor/UIPanel3D" unique_id=289536235]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0.51587486, -0.06361255)
+mesh = SubResource("PlaneMesh_3pnt3")
+surface_material_override/0 = SubResource("StandardMaterial3D_ijvve")
+
+[node name="Area3D" type="Area3D" parent="Monitor/UIPanel3D/Quad" unique_id=1650768232]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Monitor/UIPanel3D/Quad/Area3D" unique_id=192278892]
+shape = SubResource("BoxShape3D_g1qgy")
+
+[node name="World" parent="." unique_id=1133005540 instance=ExtResource("16_2cqfq")]
+
+[node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=455482075]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -19.39, 1)
+
+[node name="Untextured" parent="." unique_id=504737997 instance=ExtResource("12_dg77c")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.55, -4)
+
+[connection signal="fps_deselected" from="Monitor/UIPanel3D/CameraHub" to="Monitor/UIPanel3D/CameraHub/UI" method="_on_camera_hub_fps_deselected"]
+[connection signal="fps_selected" from="Monitor/UIPanel3D/CameraHub" to="Monitor/UIPanel3D/CameraHub/UI" method="_on_camera_hub_fps_selected"]
+[connection signal="battery_changed" from="Monitor/UIPanel3D/CameraHub/PlayerCameraNode" to="Monitor/UIPanel3D/CameraHub/UI" method="_on_player_camera_node_battery_changed"]
+[connection signal="battery_depleted" from="Monitor/UIPanel3D/CameraHub/PlayerCameraNode" to="Monitor/UIPanel3D/CameraHub" method="_on_player_camera_node_battery_depleted"]
+[connection signal="battery_depleted" from="Monitor/UIPanel3D/CameraHub/PlayerCameraNode" to="Monitor/UIPanel3D/CameraHub/UI" method="_on_player_camera_node_battery_depleted"]
+[connection signal="battery_restored" from="Monitor/UIPanel3D/CameraHub/PlayerCameraNode" to="Monitor/UIPanel3D/CameraHub/UI" method="_on_player_camera_node_battery_restored"]
+[connection signal="menu_closed" from="Monitor/UIPanel3D/CameraHub/UI" to="Monitor/UIPanel3D/CameraHub" method="_on_ui_menu_closed"]
+[connection signal="menu_opened" from="Monitor/UIPanel3D/CameraHub/UI" to="Monitor/UIPanel3D/CameraHub" method="_on_ui_menu_opened"]
+[connection signal="pressed" from="Monitor/UIPanel3D/CameraHub/UI/CameraMenu/HBoxContainer2/VBoxContainer/QuitButton" to="Monitor/UIPanel3D/CameraHub/UI" method="_on_quit_button_pressed"]

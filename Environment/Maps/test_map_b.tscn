@@ -1,0 +1,62 @@
+[gd_scene format=3 uid="uid://70ayp82523hx"]
+
+[ext_resource type="Material" uid="uid://cps7rw0ku3574" path="res://Assets/Materials/Carpet.tres" id="2_44npv"]
+[ext_resource type="PackedScene" uid="uid://drjwk67hb7dq4" path="res://Entities/Untextured/Untextured.tscn" id="3_mihcp"]
+[ext_resource type="PackedScene" uid="uid://w6gji00soqi1" path="res://Entities/Player/player.tscn" id="4_8eq75"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_mihcp"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_8eq75"]
+sky_material = SubResource("ProceduralSkyMaterial_mihcp")
+
+[sub_resource type="Environment" id="Environment_bdy7i"]
+background_mode = 2
+sky = SubResource("Sky_8eq75")
+glow_enabled = true
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_g4v7s"]
+size = Vector3(10, 0.1, 10)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_g4v7s"]
+size = Vector2(10, 10)
+
+[sub_resource type="NavigationMesh" id="NavigationMesh_44npv"]
+vertices = PackedVector3Array(-0.25, 0.4, 1.75, -4, 0.4, 1.75, -4, 0.4, 4, 4, 0.4, 4, -4, 0.4, -4, -4, 0.4, -1.5, 0, 0.4, -1.5, 4, 0.4, -4, 0.75, 0.4, -0.75, 0.75, 0.4, 0.75)
+polygons = [PackedInt32Array(1, 0, 2), PackedInt32Array(2, 0, 3), PackedInt32Array(5, 4, 6), PackedInt32Array(6, 4, 7), PackedInt32Array(8, 7, 9), PackedInt32Array(9, 7, 3), PackedInt32Array(8, 6, 7), PackedInt32Array(3, 0, 9)]
+agent_radius = 1.0
+
+[node name="TestMapB" type="Node3D" unique_id=1190428011]
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=110181949]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+shadow_enabled = true
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1240468942]
+environment = SubResource("Environment_bdy7i")
+
+[node name="Untextured" parent="." unique_id=504737997 instance=ExtResource("3_mihcp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.4980893, 1.5003202, -0.17901993)
+
+[node name="Player" parent="." unique_id=2088399390 instance=ExtResource("4_8eq75")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.3885759, 0.8750001, 1.8085086)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=2011199507]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=89802173]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.05, 0)
+shape = SubResource("BoxShape3D_g4v7s")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D" unique_id=430797643]
+material_override = ExtResource("2_44npv")
+mesh = SubResource("PlaneMesh_g4v7s")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="StaticBody3D" unique_id=641338083]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 2, 0)
+use_collision = true
+size = Vector3(4, 4, 1)
+
+[node name="NavigationRegion3D" type="NavigationRegion3D" parent="." unique_id=516724336]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+navigation_mesh = SubResource("NavigationMesh_44npv")

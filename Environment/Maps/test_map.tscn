@@ -1,0 +1,214 @@
+[gd_scene format=3 uid="uid://dv3pcs1hiu8mo"]
+
+[ext_resource type="PackedScene" uid="uid://ck2loi40b7mo8" path="res://Environment/Tiles/5x_5_tile.tscn" id="1_xtlx7"]
+[ext_resource type="Texture2D" uid="uid://ghdh3c1lqs5u" path="res://Assets/Textures/ceiling_texture.png" id="3_3odly"]
+[ext_resource type="Texture2D" uid="uid://drjnxjwnb73on" path="res://Assets/Textures/wallpaper.png" id="4_scyfp"]
+[ext_resource type="PackedScene" uid="uid://dabgcvlm6o42c" path="res://Interactables/interactable_component.tscn" id="5_rrdxg"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_dg77c"]
+albedo_texture = ExtResource("4_scyfp")
+uv1_scale = Vector3(0.2, 0.2, 0.2)
+uv1_triplanar = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_w48qg"]
+albedo_texture = ExtResource("3_3odly")
+uv1_scale = Vector3(0.1, 0.1, 0.1)
+uv1_offset = Vector3(0.25, 0, 0.25)
+uv1_triplanar = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_vivmo"]
+albedo_texture = ExtResource("3_3odly")
+uv1_scale = Vector3(0.1, 0.1, 0.1)
+uv1_offset = Vector3(0.25, 0, 0.25)
+uv1_triplanar = true
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_g4v7s"]
+size = Vector3(15, 0.1, 20)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_g4v7s"]
+size = Vector2(15, 20)
+
+[sub_resource type="SphereMesh" id="SphereMesh_g4v7s"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_g4v7s"]
+radius = 1.0
+
+[sub_resource type="NavigationMesh" id="NavigationMesh_g4v7s"]
+vertices = PackedVector3Array(-12, 0.45, -12, -12, 0.45, 7, 2, 0.45, 7, 2, 0.45, -12)
+polygons = [PackedInt32Array(3, 2, 0), PackedInt32Array(0, 2, 1)]
+
+[node name="World" type="Node3D" unique_id=1133005540]
+
+[node name="Walls" type="Node3D" parent="." unique_id=2146524786]
+transform = Transform3D(1, 0, 0, 0, 0.75, 0, 0, 0, 1, 0, 0, 0)
+
+[node name="5x5Tile" parent="Walls" unique_id=1414007354 instance=ExtResource("1_xtlx7")]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -0.8, 0, 1, -3.4969112e-08, 0, 2, 7.5)
+material_override = SubResource("StandardMaterial3D_dg77c")
+
+[node name="5x5Tile2" parent="Walls" unique_id=920359442 instance=ExtResource("1_xtlx7")]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -0.8, 0, 1, -3.4969112e-08, -5, 2, 7.5)
+material_override = SubResource("StandardMaterial3D_dg77c")
+
+[node name="5x5Tile3" parent="Walls" unique_id=1877626936 instance=ExtResource("1_xtlx7")]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -0.8, 0, 1, -3.4969112e-08, -10, 2, 7.5)
+material_override = SubResource("StandardMaterial3D_dg77c")
+
+[node name="5x5Tile4" parent="Walls" unique_id=580122819 instance=ExtResource("1_xtlx7")]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -0.8, 0, 1, -3.4969112e-08, 0, 2, -12.5)
+material_override = SubResource("StandardMaterial3D_dg77c")
+
+[node name="5x5Tile5" parent="Walls" unique_id=1312339995 instance=ExtResource("1_xtlx7")]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -0.8, 0, 1, -3.4969112e-08, -5, 2, -12.5)
+material_override = SubResource("StandardMaterial3D_dg77c")
+
+[node name="5x5Tile6" parent="Walls" unique_id=385258903 instance=ExtResource("1_xtlx7")]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -0.8, 0, 1, -3.4969112e-08, -10, 2, -12.5)
+material_override = SubResource("StandardMaterial3D_dg77c")
+
+[node name="5x5Tile7" parent="Walls" unique_id=485219516 instance=ExtResource("1_xtlx7")]
+transform = Transform3D(-4.371139e-08, -1, 3.4969112e-08, 0, -4.371139e-08, -0.8, 1, -4.371139e-08, 1.5285484e-15, 2.5, 2, 0)
+material_override = SubResource("StandardMaterial3D_dg77c")
+
+[node name="5x5Tile10" parent="Walls" unique_id=1104315966 instance=ExtResource("1_xtlx7")]
+transform = Transform3D(-4.371139e-08, -1, 3.4969112e-08, 0, -4.371139e-08, -0.8, 1, -4.371139e-08, 1.5285484e-15, 2.5, 2, 5)
+material_override = SubResource("StandardMaterial3D_dg77c")
+
+[node name="5x5Tile8" parent="Walls" unique_id=475014680 instance=ExtResource("1_xtlx7")]
+transform = Transform3D(-4.371139e-08, -1, 3.4969112e-08, 0, -4.371139e-08, -0.8, 1, -4.371139e-08, 1.5285484e-15, 2.5, 2, -5)
+material_override = SubResource("StandardMaterial3D_dg77c")
+
+[node name="5x5Tile16" parent="Walls" unique_id=1659539600 instance=ExtResource("1_xtlx7")]
+transform = Transform3D(-4.371139e-08, -1, 3.4969112e-08, 0, -4.371139e-08, -0.8, 1, -4.371139e-08, 1.5285484e-15, -2.5, 2, 0)
+material_override = SubResource("StandardMaterial3D_dg77c")
+
+[node name="5x5Tile17" parent="Walls" unique_id=234148912 instance=ExtResource("1_xtlx7")]
+transform = Transform3D(-4.371139e-08, -1, 3.4969112e-08, 0, -4.371139e-08, -0.8, 1, -4.371139e-08, 1.5285484e-15, -2.5, 2, -5)
+material_override = SubResource("StandardMaterial3D_dg77c")
+
+[node name="5x5Tile18" parent="Walls" unique_id=868389167 instance=ExtResource("1_xtlx7")]
+transform = Transform3D(-1, 1.509958e-07, -5.280189e-15, 0, -4.371139e-08, -0.8, -1.509958e-07, -1, 3.4969112e-08, -10, 2, -2.5)
+material_override = SubResource("StandardMaterial3D_dg77c")
+
+[node name="5x5Tile19" parent="Walls" unique_id=1325194782 instance=ExtResource("1_xtlx7")]
+transform = Transform3D(-1, 1.509958e-07, -5.280189e-15, 0, -4.371139e-08, -0.8, -1.509958e-07, -1, 3.4969112e-08, -5, 2, -2.5)
+material_override = SubResource("StandardMaterial3D_dg77c")
+
+[node name="5x5Tile9" parent="Walls" unique_id=2111657631 instance=ExtResource("1_xtlx7")]
+transform = Transform3D(-4.371139e-08, -1, 3.4969112e-08, 0, -4.371139e-08, -0.8, 1, -4.371139e-08, 1.5285484e-15, 2.5, 2, -10)
+material_override = SubResource("StandardMaterial3D_dg77c")
+
+[node name="5x5Tile11" parent="Walls" unique_id=445444012 instance=ExtResource("1_xtlx7")]
+transform = Transform3D(-4.371139e-08, -1, 3.4969112e-08, 0, -4.371139e-08, -0.8, 1, -4.371139e-08, 1.5285484e-15, -12.5, 2, 0)
+material_override = SubResource("StandardMaterial3D_dg77c")
+
+[node name="5x5Tile12" parent="Walls" unique_id=1751361289 instance=ExtResource("1_xtlx7")]
+transform = Transform3D(-4.371139e-08, -1, 3.4969112e-08, 0, -4.371139e-08, -0.8, 1, -4.371139e-08, 1.5285484e-15, -12.5, 2, 5)
+material_override = SubResource("StandardMaterial3D_dg77c")
+
+[node name="5x5Tile13" parent="Walls" unique_id=856412606 instance=ExtResource("1_xtlx7")]
+transform = Transform3D(-4.371139e-08, -1, 3.4969112e-08, 0, -4.371139e-08, -0.8, 1, -4.371139e-08, 1.5285484e-15, -12.5, 2, -5)
+material_override = SubResource("StandardMaterial3D_dg77c")
+
+[node name="5x5Tile14" parent="Walls" unique_id=1699536555 instance=ExtResource("1_xtlx7")]
+transform = Transform3D(-4.371139e-08, -1, 3.4969112e-08, 0, -4.371139e-08, -0.8, 1, -4.371139e-08, 1.5285484e-15, -12.5, 2, -10)
+material_override = SubResource("StandardMaterial3D_dg77c")
+
+[node name="Ceiling" type="Node3D" parent="." unique_id=458552921]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, 0)
+
+[node name="5x5Tile" parent="Ceiling" unique_id=1997816403 instance=ExtResource("1_xtlx7")]
+material_override = SubResource("StandardMaterial3D_w48qg")
+
+[node name="5x5Tile3" parent="Ceiling" unique_id=108782724 instance=ExtResource("1_xtlx7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 5)
+material_override = SubResource("StandardMaterial3D_vivmo")
+
+[node name="5x5Tile2" parent="Ceiling" unique_id=547721051 instance=ExtResource("1_xtlx7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -5)
+material_override = SubResource("StandardMaterial3D_w48qg")
+
+[node name="5x5Tile4" parent="Ceiling" unique_id=1711232674 instance=ExtResource("1_xtlx7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -10)
+material_override = SubResource("StandardMaterial3D_w48qg")
+
+[node name="5x5Tile5" parent="Ceiling" unique_id=1772215076 instance=ExtResource("1_xtlx7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0, 0)
+material_override = SubResource("StandardMaterial3D_w48qg")
+
+[node name="5x5Tile6" parent="Ceiling" unique_id=1966335670 instance=ExtResource("1_xtlx7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0, 5)
+material_override = SubResource("StandardMaterial3D_w48qg")
+
+[node name="5x5Tile7" parent="Ceiling" unique_id=1185765351 instance=ExtResource("1_xtlx7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0, -5)
+material_override = SubResource("StandardMaterial3D_w48qg")
+
+[node name="5x5Tile8" parent="Ceiling" unique_id=1546097095 instance=ExtResource("1_xtlx7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0, -10)
+material_override = SubResource("StandardMaterial3D_w48qg")
+
+[node name="5x5Tile9" parent="Ceiling" unique_id=660486145 instance=ExtResource("1_xtlx7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 0, 0)
+material_override = SubResource("StandardMaterial3D_w48qg")
+
+[node name="5x5Tile10" parent="Ceiling" unique_id=2128944169 instance=ExtResource("1_xtlx7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 0, 5)
+material_override = SubResource("StandardMaterial3D_w48qg")
+
+[node name="5x5Tile11" parent="Ceiling" unique_id=1827809645 instance=ExtResource("1_xtlx7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 0, -5)
+material_override = SubResource("StandardMaterial3D_w48qg")
+
+[node name="5x5Tile12" parent="Ceiling" unique_id=1923850504 instance=ExtResource("1_xtlx7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 0, -10)
+material_override = SubResource("StandardMaterial3D_w48qg")
+
+[node name="Lighting" type="Node3D" parent="." unique_id=1678290588]
+
+[node name="OmniLight3D" type="OmniLight3D" parent="Lighting" unique_id=553096535]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.4070218, -1)
+light_color = Color(1, 1, 0.7921569, 1)
+light_energy = 0.525
+shadow_enabled = true
+omni_range = 6.95
+
+[node name="OmniLight3D3" type="OmniLight3D" parent="Lighting" unique_id=532236214]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 2.62792, -8)
+light_color = Color(1, 1, 0.7921569, 1)
+light_energy = 0.525
+shadow_enabled = true
+omni_range = 6.95
+
+[node name="OmniLight3D2" type="OmniLight3D" parent="Lighting" unique_id=1761713155]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 2.506131, 2)
+light_color = Color(1, 1, 0.7921569, 1)
+light_energy = 0.525
+shadow_enabled = true
+omni_range = 6.95
+
+[node name="Floor" type="Node3D" parent="." unique_id=2000763322]
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Floor" unique_id=1900642271]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0, -2.5)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor/StaticBody3D" unique_id=864101115]
+shape = SubResource("BoxShape3D_g4v7s")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Floor/StaticBody3D" unique_id=1411780382]
+mesh = SubResource("PlaneMesh_g4v7s")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=36458074]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.4704157, 1, 0.20084596)
+mesh = SubResource("SphereMesh_g4v7s")
+
+[node name="InteractableComponent" parent="MeshInstance3D" unique_id=661595636 node_paths=PackedStringArray("parent") instance=ExtResource("5_rrdxg")]
+parent = NodePath("..")
+post_interact = 1
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="MeshInstance3D/InteractableComponent" unique_id=982302258]
+shape = SubResource("SphereShape3D_g4v7s")
+
+[node name="NavigationRegion3D" type="NavigationRegion3D" parent="." unique_id=601689565]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+navigation_mesh = SubResource("NavigationMesh_g4v7s")

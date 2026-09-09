@@ -1,0 +1,70 @@
+[gd_resource type="Theme" format=3 uid="uid://dmqea5xa8uaqf"]
+
+[ext_resource type="FontFile" uid="uid://cykoicm73b8s6" path="res://Assets/Font/VCR_OSD_MONO_1.001.ttf" id="1_gtaoy"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gtaoy"]
+bg_color = Color(0.24840015, 0.24840021, 0.24840006, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.31801978, 0.31801984, 0.31801954, 1)
+shadow_size = 3
+shadow_offset = Vector2(1, 1)
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_82xsv"]
+bg_color = Color(0.728822, 0.728822, 0.7288219, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.8474744, 0.84747446, 0.8474743, 1)
+shadow_size = 3
+shadow_offset = Vector2(1, 1)
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_cegan"]
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+shadow_size = 3
+shadow_offset = Vector2(1, 1)
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_getpj"]
+bg_color = Color(0.79199904, 0.79199916, 0.7919989, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.5971761, 0.5971762, 0.59717584, 1)
+shadow_size = 3
+shadow_offset = Vector2(1, 1)
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_074og"]
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ryguw"]
+bg_color = Color(1, 1, 1, 0.23529412)
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_d13ii"]
+bg_color = Color(0.8217887, 0.82178867, 0.82178867, 1)
+anti_aliasing = false
+
+[resource]
+default_font = ExtResource("1_gtaoy")
+Button/fonts/font = ExtResource("1_gtaoy")
+Button/styles/disabled = SubResource("StyleBoxFlat_gtaoy")
+Button/styles/hover = SubResource("StyleBoxFlat_82xsv")
+Button/styles/normal = SubResource("StyleBoxFlat_cegan")
+Button/styles/pressed = SubResource("StyleBoxFlat_getpj")
+PanelContainer/styles/panel = SubResource("StyleBoxFlat_074og")
+ProgressBar/styles/background = SubResource("StyleBoxFlat_ryguw")
+ProgressBar/styles/fill = SubResource("StyleBoxFlat_d13ii")

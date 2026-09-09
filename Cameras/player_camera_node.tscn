@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://bx4mj58pojw8"]
+
+[ext_resource type="Script" uid="uid://cb6xfv3cpwhrw" path="res://Cameras/player_camera_node.gd" id="1_irk1x"]
+
+[node name="PlayerCameraNode" type="Camera3D" unique_id=287296228]
+cull_mask = 1048573
+script = ExtResource("1_irk1x")
+metadata/_custom_type_script = "uid://dj81w048o7w18"
+
+[node name="Flat" type="Node3D" parent="." unique_id=1000385884]
