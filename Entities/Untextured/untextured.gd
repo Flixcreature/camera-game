@@ -1,4 +1,6 @@
-extends CharacterBody3D
+class_name Enemy extends CharacterBody3D
+
+signal destination_reached()
 
 @onready var mesh: Node3D = $Mesh
 @onready var face_marker: Marker3D = $"Mesh/rig/IKControllers/Head Look At"
@@ -21,8 +23,6 @@ func _process(_delta: float) -> void:
 			look_at_modifier.influence = lerpf(look_at_modifier.influence, 1.0, 0.1)
 		
 		face_marker.global_position = player.position # look at player location
-		
-		%Navi.target_position = player.position # follow the player
 	else:
 		# lock and disable mesh head
 		if look_at_modifier.influence > 0:
@@ -46,6 +46,10 @@ func _physics_process(_delta: float) -> void:
 		
 		velocity.x = dir.x * move_speed
 		velocity.z = dir.z * move_speed
+		
+		if position == %Navi.target_position:
+			destination_reached.emit()
+		
 	else:
 		velocity.x = move_toward(velocity.x, 0, move_speed)
 		velocity.z = move_toward(velocity.z, 0, move_speed)
@@ -68,9 +72,18 @@ func _on_timer_timeout() -> void:
 			if ray_collision is Player: # is the sight line seeing the player?
 				player_in_sight = true
 				player = ray_collision
+				%Navi.target_position = player.position # follow the player
 			else:
 				if player_in_sight:
 					player_last_known_location = player.position
 					player = null
 					tracking_player = true
 				player_in_sight = false
+
+
+func _on_destination_reached() -> void:
+	if tracking_player == true:
+		print("Tracking Complete")
+		tracking_player = false
+	elif player_in_sight == true:
+		%Navi.target_position = player.position # follow the player
